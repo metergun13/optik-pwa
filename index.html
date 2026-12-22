@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>OMR Optik Form Okuyucu</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- MASAÜSTÜ: yalnızca form yazdırma ekranı -->
+  <section id="desktopView" hidden>
+    <p class="warn">Diğer işlemlerin yapılabilmesi için uygulamanın mobil cihazdan açılması gerekir.</p>
+    <iframe id="formFrame" data-src="./form.html" title="Optik form"></iframe>
+  </section>
+
+  <!-- MOBİL -->
+  <main id="mobileView" hidden>
+    <h1>📝 OMR Optik Form Okuyucu</h1>
+    <p class="sub">25 soru · 5 seçenek · 9 haneli öğrenci numarası</p>
+    <button id="btnOpenForm" class="wide">📄 Optik form sayfasını aç / yazdır</button>
+
+    <label class="verify">
+      <input type="checkbox" id="threeStep" checked>
+      <span><b>ÜÇ AŞAMALI DOĞRULAMA</b><br>
+      <small>Etkinleştirildiğinde cevap anahtarı ve her öğrenci formu art arda üç kez aynı sonuç alınana kadar okutulur.</small></span>
+    </label>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="keyPanel">🔑 Anahtar</button>
+      <button class="tab" data-tab="stuPanel">📷 Öğrenci Tara</button>
+      <button class="tab" data-tab="resPanel">📊 Sonuçlar</button>
+    </nav>
+
+    <section id="keyPanel" class="panel">
+      <h2>1. Cevap anahtarını tanımla</h2>
+      <p>Formu ÜST KENARI kameranın SOLUNA bakacak şekilde (saat yönünün tersine 90° çevrilmiş) tutun. Numara 000000000 olmalı.</p>
+      <div id="keyCam" class="camSlot"></div>
+      <div id="keyGrid" class="grid"></div>
+      <button id="btnKeyDelete" class="wide" hidden>🗑 Cevap anahtarını sil ve yeniden okut</button>
+    </section>
+
+    <section id="stuPanel" class="panel" hidden>
+      <h2>2. Öğrenci formunu tara</h2>
+      <p>Önce cevap anahtarı okutulmalıdır. Formu üst kenarı kameranın soluna bakacak şekilde tutun. Dört köşe işaretinin tamamı kadrajda olsun.</p>
+      <input id="manualName" placeholder="Ad Soyad (kayıtlı olmayan öğrenci için)">
+      <div id="stuCam" class="camSlot"></div>
+    </section>
+
+    <section id="resPanel" class="panel" hidden>
+      <div class="row">
+        <button id="btnCsv">CSV indir</button>
+        <button id="btnClear">Sonuçları sil</button>
+      </div>
+      <p class="sub">Sonuçlar bu cihazın tarayıcısında saklanır.</p>
+      <div id="resList"></div>
+    </section>
+
+    <!-- Tek kamera kutusu: aktif sekmenin içine taşınır -->
+    <div id="cameraBox">
+      <div class="videoWrap">
+        <video id="video" playsinline muted></video>
+        <div id="status">Kamera kapalı</div>
+        <div id="tick" hidden></div>
+        <div id="rotateBanner" hidden></div>
+      </div>
+      <div class="row">
+        <button id="btnCam">Kamerayı aç</button>
+        <button id="btnTorch">🔦 Feneri aç/kapat</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Kapatılması zorunlu pop-up (arka plana tıklayınca kapanmaz) -->
+  <div id="modal" class="modal" hidden>
+    <div id="modalBox" class="ok"><p id="modalText"></p><button id="modalClose">Kapat</button></div>
+  </div>
+
+  <script src="./layout.js"></script>
+  <script src="./omr.js"></script>
+  <script src="./scoring.js"></script>
+  <script src="./camera.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
